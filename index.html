@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>EduTech Dash</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="tela-inicial" class="painel">
+        <h1>EduTech Dash 🚀</h1>
+        <p>Escolha seu perfil (Versão Escolar de Teste):</p>
+        <div class="grid-menu">
+            <button onclick="irParaLogin('professor')">Professor</button>
+            <button onclick="irParaLogin('estudante')">Estudante</button>
+            <button onclick="irParaGamificacao()">Gamificação (Livre)</button>
+        </div>
+    </div>
+
+    <div id="tela-login" class="painel oculto">
+        <button class="btn-fechar" onclick="voltarInicio()">X</button>
+        <h2 id="titulo-login">Login</h2>
+        <p class="aviso">A senha precisa ter 6 caracteres, 1 maiúscula, 1 número e 1 símbolo (Ex: Teste@1).</p>
+        
+        <input type="text" id="usuario" placeholder="Nome do usuário"><br><br>
+        <input type="password" id="senha" placeholder="Senha de teste"><br><br>
+        <button onclick="autenticar()">Entrar</button>
+    </div>
+
+    <div id="perfil-professor" class="painel oculto">
+        <button class="btn-fechar" onclick="voltarInicio()">X</button>
+        <h2>Painel do Professor <button onclick="voltarInicio()" class="btn-sair">Sair</button></h2>
+        
+        <div class="grid-professor">
+            <div class="formulario">
+                <h3>Cadastrar / Corrigir Aluno</h3>
+                <input type="text" id="nome-aluno" placeholder="Nome do Aluno"><br>
+                <input type="number" id="nota1" placeholder="Nota 1" max="10">
+                <input type="number" id="nota2" placeholder="Nota 2" max="10">
+                <input type="number" id="nota3" placeholder="Nota 3" max="10"><br>
+                
+                <p class="aviso">Frequência:</p>
+                <input type="number" id="dias-letivos" placeholder="Total de Dias Letivos">
+                <input type="number" id="faltas" placeholder="Número de Faltas"><br>
+                
+                <p class="aviso">Dados do Responsável:</p>
+                <input type="text" id="nome-resp" placeholder="Nome do Responsável"><br>
+                <input type="text" id="tel-resp" placeholder="Telefone: (XX) XXXXX-XXXX"><br>
+                
+                <button onclick="salvarAluno()">Salvar Aluno</button>
+                <div id="erro-msg" style="color: red; margin-top: 10px;"></div>
+            </div>
+
+            <div>
+                <h3>Lista de Alunos</h3>
+                <ul id="lista-alunos-ui"></ul>
+                <div id="detalhes-aluno" class="caixa-detalhes oculto"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="perfil-estudante" class="painel oculto">
+        <button class="btn-fechar" onclick="voltarInicio()">X</button>
+        <h2>Portal do Aluno <button onclick="voltarInicio()" class="btn-sair">Sair</button></h2>
+        <div id="dados-estudante-tela"></div>
+    </div>
+
+    <div id="perfil-gamificacao" class="painel oculto">
+        <button class="btn-fechar" onclick="voltarInicio()">X</button>
+        <h2>Central de Jogos 🎮 | Desempenho: <span id="rank-jogador">Bronze 🥉</span></h2>
+        
+        <div class="grid-jogos">
+            <div class="jogo-card">
+                <h3>🎲 Jogo do 21</h3>
+                <p>Chegue a 21 pontos antes do sistema!</p>
+                <div class="placar-21">
+                    <p>Meus Pontos: <strong id="pontos-player">0</strong></p>
+                    <p>Pontos Sistema: <strong id="pontos-sistema">0</strong></p>
+                </div>
+                <button id="btn-pedir" onclick="pedirDado()">Pedir Dado</button>
+                <button id="btn-passar" onclick="passarVez()">Passar Vez / Parar</button>
+                <p id="resultado-21" style="font-weight: bold; margin-top: 10px;"></p>
+            </div>
+
+            <div class="jogo-card">
+                <h3>🔤 Jogo da Forca</h3>
+                <p><strong>Tema:</strong> <span id="forca-tema">Tecnologia</span></p>
+                <p>Palavra: <span id="forca-letras-ocultas" style="font-size: 20px; letter-spacing: 5px;">_ _ _</span></p>
+                <p class="aviso">Letras na palavra: <span id="forca-total-letras">0</span> | Erros: <span id="forca-erros">0</span>/5</p>
+                
+                <input type="text" id="chute-letra" maxlength="1" placeholder="A" style="width: 50px; text-align: center;"><br><br>
+                <button onclick="jogarLetraForca()">Chutar Letra</button>
+                <p id="resultado-forca" style="font-weight: bold; margin-top: 10px;"></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
